@@ -28,6 +28,8 @@ dependencies {
     modImplementation("maven.modrinth:tacz-tweaks:${sc.properties["deps.tacz_tweaks"]}")
     modRuntimeOnly("thedarkcolour:kotlinforforge:${sc.properties["deps.kotlinforforge"]}")
 
+    modImplementation("maven.modrinth:jacaranda:${sc.properties["deps.jacaranda"]}")
+
     modCompileOnly("curse.maven:tacz-durability-1065328:${sc.properties["deps.tacz_durability"]}")
 
     modCompileOnly("maven.modrinth:shots-fired:${sc.current.version}-0.2.4.1")

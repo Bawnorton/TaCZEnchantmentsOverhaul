@@ -28,6 +28,8 @@ dependencies {
     implementation("maven.modrinth:tacz-tweaks:${sc.properties["deps.tacz_tweaks"]}")
     runtimeOnly("thedarkcolour:kotlinforforge-$loader:${sc.properties["deps.kotlinforforge"]}")
 
+    implementation("maven.modrinth:jacaranda:${sc.properties["deps.jacaranda"]}")
+
     compileOnly("curse.maven:tacz-durability-1065328:${sc.properties["deps.tacz_durability"]}")
 
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${sc.properties["deps.mixinextras"]}")!!)

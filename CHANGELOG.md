@@ -1,3 +1,8 @@
+# 1.4.0
+
+- Added enchantment glints to guns
+- Added Jaracada compat
+
 # 1.3.0
 
 - Port to NeoForge 1.21.1

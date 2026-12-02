@@ -4,6 +4,7 @@ import com.bawnorton.tacz_eo.config.TACZEOConfig;
 import com.bawnorton.tacz_eo.enchantment.TACZEOEnchantments;
 import com.tacz.guns.api.TimelessAPI;
 import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.DropdownStringControllerBuilder;
 import net.minecraft.Util;
 import net.minecraft.client.gui.screens.Screen;
@@ -36,6 +37,15 @@ public class TACZEOConfigScreenHandler {
     public static Screen generateConfigScreen(Screen screen) {
         return YetAnotherConfigLib.createBuilder()
                 .title(Component.translatable("config.tacz_eo.title"))
+                .category(ConfigCategory.createBuilder()
+                        .name(Component.translatable("config.tacz_eo.category.rendering"))
+                        .option(Option.<Boolean>createBuilder()
+                                .name(Component.translatable("config.tacz_eo.option.show_gun_enchantment_glint"))
+                                .description(OptionDescription.of(Component.translatable("config.tacz_eo.option.show_gun_enchantment_glint.description")))
+                                .binding(true, () -> TACZEOConfig.get().showGunEnchantmentGlint, value -> TACZEOConfig.get().showGunEnchantmentGlint = value)
+                                .controller(BooleanControllerBuilder::create)
+                                .build())
+                        .build())
                 //? if <=1.20.1 {
                 /*.category(ConfigCategory.createBuilder()
                         .name(Component.translatable("config.tacz_eo.category.enchantment_balancing"))

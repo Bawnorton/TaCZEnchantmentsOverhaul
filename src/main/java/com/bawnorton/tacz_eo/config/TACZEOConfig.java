@@ -33,6 +33,12 @@ public class TACZEOConfig {
 
     private static boolean initialized = false;
 
+    @SerialEntry(
+            value = "show_gun_enchantment_glint",
+            comment = "Show the enchantment glint on TaCZ guns. Jacaranda item styles control the glint color and visibility when active."
+    )
+    public boolean showGunEnchantmentGlint = true;
+
     //? if <=1.20.1 {
     /*@SerialEntry(
             value = "bullseye_headshot_bonus",
