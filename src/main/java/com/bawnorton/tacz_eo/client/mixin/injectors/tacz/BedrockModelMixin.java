@@ -33,10 +33,7 @@ abstract class BedrockModelMixin {
         try {
             if ((Object) this instanceof BedrockGunModel model && model.getCurrentGunItem() != null) {
                 RenderType glint = GunEnchantmentRendering.glintType(model.getCurrentGunItem());
-                MultiBufferSource.BufferSource source = TACZEO.getCompat()
-                        .getJacarandaCompat()
-                        .map(compat -> compat.getRenderer().flushableBuffers(bufferSource))
-                        .orElse(null);
+                MultiBufferSource.BufferSource source = GunEnchantmentRendering.flushableBuffers(bufferSource);
                 if (glint != null && renderType.format() == DefaultVertexFormat.NEW_ENTITY
                         && source != null && source.getClass() == MultiBufferSource.BufferSource.class
                         && GunGlintRenderer.canReplay() && !ARCompat.shouldAccelerate()
@@ -75,7 +72,7 @@ abstract class BedrockModelMixin {
             MultiBufferSource modelBuffers = TACZEO.getCompat()
                     .getJacarandaCompat()
                     .map(compat -> compat.getRenderer().modelBuffers(gun, buffers))
-                    .orElse(null);
+                    .orElse(buffers);
             if (GunGlintRenderer.immediateGlint(type) == null) {
                 RenderType glint = GunEnchantmentRendering.glintType(gun);
                 if (glint != null) {
@@ -114,10 +111,7 @@ abstract class BedrockModelMixin {
         boolean replay = GunGlintRenderer.immediateGlint(renderType) != null;
         RenderType bufferedGlint = gunFoil.get();
         if (replay || bufferedGlint != null) {
-            MultiBufferSource.BufferSource source = TACZEO.getCompat()
-                    .getJacarandaCompat()
-                    .map(compat -> compat.getRenderer().flushableBuffers(buffer))
-                    .orElse(null);
+            MultiBufferSource.BufferSource source = GunEnchantmentRendering.flushableBuffers(buffer);
             if (source != null) {
                 if (source != buffer) {
                     source.endBatch(renderType);

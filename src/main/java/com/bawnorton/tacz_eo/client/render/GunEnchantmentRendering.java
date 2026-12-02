@@ -30,11 +30,7 @@ public final class GunEnchantmentRendering {
     public static RenderType bufferedGlintType(MultiBufferSource buffers, RenderType glint) {
         if (glint == RenderType.glint()) return glint;
 
-        MultiBufferSource.BufferSource flushable = TACZEO.getCompat()
-                .getJacarandaCompat()
-                .map(compat -> compat.getRenderer().flushableBuffers(buffers))
-                .orElse(null);
-
+        MultiBufferSource.BufferSource flushable = flushableBuffers(buffers);
         if (flushable != null) {
             boolean registered = TACZEO.getCompat()
                     .getJacarandaCompat()
@@ -53,6 +49,18 @@ public final class GunEnchantmentRendering {
             return ItemRenderer.getFoilBuffer(buffers, material, true, true);
         }
         return VertexMultiConsumer.create(buffers.getBuffer(glint), buffers.getBuffer(material));
+    }
+
+
+    public static MultiBufferSource.BufferSource flushableBuffers(MultiBufferSource buffers) {
+        if (buffers instanceof MultiBufferSource.BufferSource source) {
+            return source;
+        }
+        MultiBufferSource itemBuffers = TACZEO.getCompat()
+                .getJacarandaCompat()
+                .map(compat -> compat.getRenderer().getItemBuffers())
+                .orElse(null);
+        return itemBuffers instanceof MultiBufferSource.BufferSource source ? source : null;
     }
 
     public static boolean needsBufferedModel(ItemStack stack) {

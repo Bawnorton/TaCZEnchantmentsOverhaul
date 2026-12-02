@@ -52,11 +52,8 @@ public final class JacarandaGunRenderer {
         return previous;
     }
 
-    public MultiBufferSource.BufferSource flushableBuffers(MultiBufferSource buffers) {
-        if (buffers instanceof MultiBufferSource.BufferSource source) {
-            return source;
-        }
-        return itemBuffers instanceof MultiBufferSource.BufferSource source ? source : null;
+    public MultiBufferSource getItemBuffers() {
+        return itemBuffers;
     }
 
     @SuppressWarnings("Contract")
