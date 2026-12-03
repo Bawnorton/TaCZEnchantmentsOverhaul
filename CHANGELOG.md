@@ -1,3 +1,8 @@
+# 1.5.0
+
+- Add apothic enchanting compat
+- Add apotheosis modern ragnarok zero compat
+
 # 1.4.0
 
 - Added enchantment glints to guns

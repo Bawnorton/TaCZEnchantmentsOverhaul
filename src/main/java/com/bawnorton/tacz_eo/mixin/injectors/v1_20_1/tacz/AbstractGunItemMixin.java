@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(value = AbstractGunItem.class, remap = false)
-abstract class AbstractGunItemMixin extends ItemMixin implements IForgeItem, IGun {
+abstract class AbstractGunItemMixin extends ItemMixin implements IGun, IForgeItem {
     @Override
     public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         ResourceLocation enchantmentId = ForgeRegistries.ENCHANTMENTS.getKey(enchantment);
@@ -28,6 +28,9 @@ abstract class AbstractGunItemMixin extends ItemMixin implements IForgeItem, IGu
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
+        if (TACZEO.getCompat().getApotheosisModernRagnarokCompat().isPresent()) {
+            return IForgeItem.super.getEnchantmentValue(stack);
+        }
         return 15;
     }
 
@@ -40,4 +43,5 @@ abstract class AbstractGunItemMixin extends ItemMixin implements IForgeItem, IGu
     protected boolean overrideIsEnchantable(ItemStack stack, Operation<Boolean> original) {
         return true;
     }
-}*/
+}
+*/

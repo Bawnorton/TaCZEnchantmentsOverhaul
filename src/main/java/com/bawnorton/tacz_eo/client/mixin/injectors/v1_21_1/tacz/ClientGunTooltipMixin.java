@@ -1,22 +1,15 @@
 package com.bawnorton.tacz_eo.client.mixin.injectors.v1_21_1.tacz;
 
+import com.bawnorton.tacz_eo.client.tooltip.v1_21_1.GunTooltipLayout;
 import com.bawnorton.tacz_eo.enchantment.v1_21_1.EnchantmentValueEffects;
 import com.bawnorton.tacz_eo.enchantment.v1_21_1.HeadshotCondition;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.tacz.guns.client.tooltip.ClientGunTooltip;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.network.chat.Component;
+import com.tacz.guns.item.GunTooltipPart;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
-import org.joml.Matrix4f;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,37 +18,47 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = ClientGunTooltip.class, remap = false)
-abstract class ClientGunTooltipMixin {
+abstract class ClientGunTooltipMixin implements GunTooltipLayout.DetachableRows {
     @Shadow
     @Final
     private ItemStack gun;
     @Shadow
     private int maxWidth;
+    @Shadow
+    private MutableComponent tips;
+    @Shadow
+    private MutableComponent packInfo;
     @Unique
-    private List<Component> tacz_eo$enchantmentLines;
+    private int tacz_eo$gunBodyWidth;
+    @Unique
+    private boolean tacz_eo$rowsDetached;
 
     @Inject(
             method = "getText",
-            at = @At("HEAD")
+            at = @At(
+                    value = "FIELD",
+                    target = "Lcom/tacz/guns/item/GunTooltipPart;UPGRADES_TIP:Lcom/tacz/guns/item/GunTooltipPart;",
+                    opcode = Opcodes.GETSTATIC
+            )
     )
-    private void loadEnchantmentLines(CallbackInfo ci) {
-        tacz_eo$enchantmentLines = new ArrayList<>();
-        gun.getEnchantments().addToTooltip(Item.TooltipContext.EMPTY, tacz_eo$enchantmentLines::add, TooltipFlag.NORMAL);
+    private void measureGunBody(CallbackInfo ci) {
+        tacz_eo$gunBodyWidth = maxWidth;
     }
 
-    @Inject(
-            method = "getText",
-            at = @At("TAIL")
-    )
-    private void includeEnchantmentWidth(CallbackInfo ci) {
-        Font font = Minecraft.getInstance().font;
-        for (Component line : tacz_eo$enchantmentLines) {
-            maxWidth = Math.max(maxWidth, font.width(line));
+    @Override
+    public GunTooltipLayout.Rows tacz_eo$detachRows() {
+        maxWidth = tacz_eo$gunBodyWidth;
+        tacz_eo$rowsDetached = true;
+        return new GunTooltipLayout.Rows(tips, packInfo);
+    }
+
+    @Inject(method = "shouldShow", at = @At("HEAD"), cancellable = true)
+    private void suppressDetachedRows(GunTooltipPart part, CallbackInfoReturnable<Boolean> cir) {
+        if (tacz_eo$rowsDetached && (part == GunTooltipPart.UPGRADES_TIP || part == GunTooltipPart.PACK_INFO)) {
+            cir.setReturnValue(false);
         }
     }
 
@@ -84,37 +87,12 @@ abstract class ClientGunTooltipMixin {
             )
     )
     private double showHeadshotEffects(double original) {
-        return EnchantmentValueEffects.apply(gun, EnchantmentEffectComponents.DAMAGE, (float) original,
-                RandomSource.create(0L), effect -> effect.requirements().filter(HeadshotCondition.class::isInstance).isPresent());
-    }
-
-    @Inject(
-            method = "renderText",
-            at = @At(
-                    value = "FIELD",
-                    target = "Lcom/tacz/guns/item/GunTooltipPart;UPGRADES_TIP:Lcom/tacz/guns/item/GunTooltipPart;",
-                    opcode = Opcodes.GETSTATIC,
-                    remap = false
-            ),
-            remap = true
-    )
-    private void appendEnchantmentTooltip(Font font, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource buffers, CallbackInfo ci, @Local(name = "yOffset") LocalIntRef yOffsetRef) {
-        if (tacz_eo$enchantmentLines.isEmpty()) return;
-
-        int offset = yOffsetRef.get() + 4;
-        for (Component line : tacz_eo$enchantmentLines) {
-            font.drawInBatch(line, x, offset, 0xAAAAAA, false, matrix, buffers, Font.DisplayMode.NORMAL, 0, 0xF000F0);
-            offset += 10;
-        }
-        yOffsetRef.set(offset);
-    }
-
-    @ModifyReturnValue(
-            method = "getHeight",
-            at = @At("RETURN"),
-            remap = true
-    )
-    private int addEnchantmentHeight(int original) {
-        return original + tacz_eo$enchantmentLines.size() * 10 + (tacz_eo$enchantmentLines.isEmpty() ? 0 : 4);
+        return EnchantmentValueEffects.apply(
+                gun,
+                EnchantmentEffectComponents.DAMAGE,
+                (float) original,
+                RandomSource.create(0L),
+                effect -> effect.requirements().filter(HeadshotCondition.class::isInstance).isPresent()
+        );
     }
 }

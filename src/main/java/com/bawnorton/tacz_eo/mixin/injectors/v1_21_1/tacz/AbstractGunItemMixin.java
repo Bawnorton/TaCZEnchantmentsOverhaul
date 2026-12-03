@@ -27,6 +27,9 @@ abstract class AbstractGunItemMixin extends ItemMixin implements IItemExtension,
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
+        if (TACZEO.getCompat().getApotheosisModernRagnarokCompat().isPresent()) {
+            return IItemExtension.super.getEnchantmentValue(stack);
+        }
         return 15;
     }
 

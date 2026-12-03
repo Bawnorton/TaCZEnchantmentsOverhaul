@@ -19,6 +19,9 @@ repositories {
     maven("https://maven.parchmentmc.org")
     maven("https://thedarkcolour.github.io/KotlinForForge/")
     maven("https://maven.isxander.dev/releases")
+    maven("https://maven.shadowsoffire.dev/releases")
+    maven("https://maven.theillusivec4.top/")
+    maven("https://maven.blamejared.com")
 }
 
 dependencies {
@@ -28,11 +31,14 @@ dependencies {
     modImplementation("maven.modrinth:tacz-tweaks:${sc.properties["deps.tacz_tweaks"]}")
     modRuntimeOnly("thedarkcolour:kotlinforforge:${sc.properties["deps.kotlinforforge"]}")
 
-    modImplementation("maven.modrinth:jacaranda:${sc.properties["deps.jacaranda"]}")
+    modCompileOnly("maven.modrinth:jacaranda:${sc.properties["deps.jacaranda"]}")
 
     modCompileOnly("curse.maven:tacz-durability-1065328:${sc.properties["deps.tacz_durability"]}")
 
     modCompileOnly("maven.modrinth:shots-fired:${sc.current.version}-0.2.4.1")
+
+    modCompileOnly("curse.maven:apotheosis-modern-ragnarok-966582:${sc.properties["deps.apotheosis_modern_ragnarok"]}")
+    modCompileOnly("dev.shadowsoffire:Apotheosis:${sc.properties["deps.apotheosis"]}")
 
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${sc.properties["deps.mixinextras"]}")!!)
     implementation(jarJar("io.github.llamalad7:mixinextras-$loader:${sc.properties["deps.mixinextras"]}")!!)
