@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 
 @IfModLoaded("gundb")
-@Mixin(value = ModernKineticGunItem.class, priority = 1500, remap = false)
+@Mixin(value = ModernKineticGunItem.class, priority = 1500)
 abstract class ModernKineticGunItemMixinSquared extends AbstractGunItem {
     protected ModernKineticGunItemMixinSquared(Properties pProperties) {
         super(pProperties);

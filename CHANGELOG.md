@@ -1,3 +1,7 @@
+# 1.5.1
+
+- Fix 1.20.1 forge gundb compat mixin 
+
 # 1.5.0
 
 - Add apothic enchanting compat
